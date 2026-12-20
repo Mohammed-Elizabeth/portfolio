@@ -423,7 +423,7 @@ Key SQL techniques included:
 - **Data Relationships:** INNER JOIN and LEFT JOIN.
 - **Advanced Queries:** Subqueries, UNION ALL, IN, BETWEEN, and LIKE.
 
-**Example 1: Identifying the Top 5 Customers by Spending**
+**Analysis 1: Identifying the Top 5 Customers by Spending**
 
 ```sql
 SELECT
@@ -447,7 +447,7 @@ ORDER BY total_spent DESC
 LIMIT 5;
 ```
 
-**Example 2: Identifying Customers Who Have Never Purchased**
+**Analysis 2: Identifying Customers Who Have Never Purchased**
 
 ```sql
 SELECT
@@ -471,7 +471,7 @@ Key findings showed that Electronics generated approximately 70% of revenue, the
 
 ### Key Findings
 
-#### 1. Product Category Performance
+#### i. Product Category Performance
 
 | **Category** | **Revenue** |
 |---|---:|
@@ -485,7 +485,7 @@ Electronics accounted for approximately **69.7% of total revenue**, making it th
 
 The Laptop 14-inch recorded the highest sales volume with 68 units.
 
-#### 2. Top 5 Customers
+#### ii. Top 5 Customers
 
 | **Customer** | **Country** | **Orders** | **Total Spent** |
 |---|---|---:|---:|
@@ -499,7 +499,7 @@ The five highest-spending customers contributed approximately **43% of total rev
 
 Chioma Bello placed the most orders but ranked fifth in total spending, demonstrating the difference between purchase frequency and customer value.
 
-#### 3. Customer Activity
+#### iii. Customer Activity
 
 | **Customer Status** | **Count** |
 |---|---:|
@@ -511,7 +511,7 @@ Chioma Bello placed the most orders but ranked fifth in total spending, demonstr
 
 A LEFT JOIN helped identify these customers for possible follow-up and targeted marketing.
 
-#### 4. Order Status Analysis
+#### iv. Order Status Analysis
 
 | **Order Status** | **Orders** |
 |---|---:|
