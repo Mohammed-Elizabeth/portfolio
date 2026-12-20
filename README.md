@@ -531,7 +531,7 @@ Cancelled orders accounted for **11.9% of all orders**, highlighting an area for
 
 ### SQL Skills Demonstrated
 
-`SELECT` `WHERE` `ORDER BY` `GROUP BY` `HAVING` `INNER JOIN` `LEFT JOIN` `COUNT` `SUM` `AVG` `SUBQUERIES` `UNION ALL` `CREATE TABLE` `PRIMARY KEY` `FOREIGN KEY`
+`SELECT`, `WHERE`, `ORDER BY`, `GROUP BY`, `HAVING`, `INNER JOIN`, `LEFT JOIN`, `COUNT`, `SUM`, `AVG`, `SUBQUERIES`, `UNION ALL`, `CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`
 
 
 
