@@ -391,10 +391,9 @@ I built a Business Performance Analysis Dashboard in Excel that tracks revenue, 
 
 ![image](SQL Project.jpeg)
 
+**Tech Stack:** MySQL Workbench.
 
 ### SQL Top 5 Buyers Query Result
-
-**Tech Stack:** MySQL Workbench.
 
 ### Business Problem
 
