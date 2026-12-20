@@ -386,13 +386,13 @@ The top three customers together account for $726,233, about 39.8% of total reve
 I built a Business Performance Analysis Dashboard in Excel that tracks revenue, quantity, regional contribution, product performance, and customer value across the year. The analysis covered $1.82M in revenue growing at 21% YoY, identified Tablet as the top product on both revenue and volume, and revealed that three customers account for nearly 40% of total revenue. It gives leadership a clear and consistent view of where growth is coming from and where concentration risk sits, down to the customer, product, and regional level.
 
 
-**Case Study 5 - SQL Analysis of the Forbes Billionaires Dataset**
+**Case Study 5 - SQL E-Commerce Business (Customers & Product) Analysis**
 
 
-![image](SQL.jpeg)
+![image](SQL Project.jpeg)
 
 
-**Tech Stack:** MySQL, MySQL Workbench
+**Tech Stack:** MySQL Workbench
 
 
 **Business Problem**
