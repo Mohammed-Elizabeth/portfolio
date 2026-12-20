@@ -386,77 +386,153 @@ The top three customers together account for $726,233, about 39.8% of total reve
 I built a Business Performance Analysis Dashboard in Excel that tracks revenue, quantity, regional contribution, product performance, and customer value across the year. The analysis covered $1.82M in revenue growing at 21% YoY, identified Tablet as the top product on both revenue and volume, and revealed that three customers account for nearly 40% of total revenue. It gives leadership a clear and consistent view of where growth is coming from and where concentration risk sits, down to the customer, product, and regional level.
 
 
-**Case Study 5 - SQL E-Commerce Business (Customers & Product) Analysis**
+**Case Study 5 - SQL ANALYSIS OF E-COMMERCE SALES, CUSTOMERS AND TOP BUYERS**
 
 
 ![image](SQL Project.jpeg)
 
 
-**Tech Stack:** MySQL Workbench
+### SQL Top 5 Buyers Query Result
 
+**Tech Stack:** MySQL Workbench.
 
-**Business Problem**
+### Business Problem
 
-Raw billionaire wealth data sitting in a spreadsheet or flat file makes it hard to answer specific questions quickly, things like which countries carry the most billionaires, how wealth is distributed across that group, or how to pull every record matching a specific name, age, or location. This project moved that data into a proper relational structure and queried it directly with SQL instead of scanning rows by hand.
+The business needed to understand its sales performance, identify its highest-spending customers, evaluate product category revenue, track cancelled orders, and identify registered customers who had never purchased.
 
-**Database Setup**
+I used SQL to analyze these business areas through a relational database.
 
-- Created a dedicated schema to house the project
-- Created a `billionaires` table with columns for name, gender, country, finalworth, city, age, birthmonth, and lastname, each assigned an appropriate data type
-- Inserted the full dataset into the table, totaling 475 records
+### Database Setup
 
-Building the schema and table first, rather than querying a flat file directly, meant every later query ran against a clean, structured table instead of re-parsing raw data each time.
+Created a MySQL database called `ecommerce_db` containing four related tables:
 
-**Analysis Approach**
+- `customers`
+- `products`
+- `orders`
+- `order_items`
 
-The analysis combined several core SQL techniques to explore the dataset from different angles.
+The database contained **40 customers, 20 products, 160 orders, and 385 order items**, connected using primary and foreign keys.
 
-Filtering records with WHERE and pattern matching with LIKE:
+### Analysis Approach
+
+I developed **22 SQL queries** to investigate sales, products, orders, and customer behaviour.
+
+Key SQL techniques included:
+
+- **Data Retrieval:** SELECT, WHERE, ORDER BY, LIMIT.
+- **Data Aggregation:** COUNT, SUM, AVG, GROUP BY, HAVING.
+- **Data Relationships:** INNER JOIN and LEFT JOIN.
+- **Advanced Queries:** Subqueries, UNION ALL, IN, BETWEEN, and LIKE.
+
+**Example 1: Identifying the Top 5 Customers by Spending**
+
 ```sql
-SELECT name, gender, country, finalworth, city, age, birthmonth, lastname
-FROM billionaires
-WHERE lastname LIKE 'A%';
+SELECT
+    c.customer_id,
+    CONCAT(c.first_name, ' ', c.last_name) AS customer_name,
+    c.country,
+    COUNT(DISTINCT o.order_id) AS number_of_orders,
+    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_spent
+FROM customers AS c
+INNER JOIN orders AS o
+    ON c.customer_id = o.customer_id
+INNER JOIN order_items AS oi
+    ON o.order_id = oi.order_id
+WHERE o.status <> 'Cancelled'
+GROUP BY
+    c.customer_id,
+    c.first_name,
+    c.last_name,
+    c.country
+ORDER BY total_spent DESC
+LIMIT 5;
 ```
 
-Finding every unique value in a column with DISTINCT:
+**Example 2: Identifying Customers Who Have Never Purchased**
+
 ```sql
-SELECT DISTINCT country
-FROM billionaires;
+SELECT
+    c.customer_id,
+    c.first_name,
+    c.last_name,
+    c.city
+FROM customers AS c
+LEFT JOIN orders AS o
+    ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;
 ```
 
-Counting how many unique values exist with COUNT(DISTINCT):
-```sql
-SELECT COUNT(DISTINCT country) AS unique_countries
-FROM billionaires;
-```
+### Executive Summary
 
-Grouping and ranking records with GROUP BY and ORDER BY:
-```sql
-SELECT country, COUNT(*) AS billionaire_count
-FROM billionaires
-GROUP BY country
-ORDER BY billionaire_count DESC;
-```
+Using MySQL, I analyzed e-commerce transactions, product performance, order status, and customer purchasing behaviour.
 
-**Example Query Result**
+The analysis recorded **$72,656.95 in revenue across 160 orders**, excluding cancelled orders.
 
-Running the WHERE and LIKE query above returned 19 billionaires with a last name starting with A, ranging from Bernard Arnault in France at $211B down to entries like Theo Albrecht Jr. & family in Germany at $16.5B. Among the visible results, Mukesh Ambani (India, $83.4B), Gautam Adani (India, $47.2B), Miriam Adelson & family (United States, $35B), Gianluigi Aponte (Switzerland, $31.2B), Rafaela Aponte-Diamant (Switzerland, $31.2B), and Vagit Alekperov (Russia, $20.5B) also appeared in the result set.
+Key findings showed that Electronics generated approximately 70% of revenue, the top five customers contributed about 43% of total revenue, and 30% of registered customers had never placed an order.
 
-**Key Findings**
+### Key Findings
 
-- The full dataset holds 475 billionaire records.
-- A single WHERE and LIKE filter narrowed that down to 19 individuals in milliseconds, showing how quickly SQL can isolate a precise subset out of hundreds of rows.
-- Even within that narrow surname filter, net worth ranged from $211B down to $16.5B, which shows that a simple alphabetical filter can still surface a wide spread once you look at the actual values.
+#### 1. Product Category Performance
 
-**SQL Skills Demonstrated**
+| **Category** | **Revenue** |
+|---|---:|
+| Electronics | $50,666.12 |
+| Fashion | $10,195.11 |
+| Sports | $6,098.50 |
+| Home & Kitchen | $5,309.12 |
+| Stationery | $388.10 |
 
-CREATE SCHEMA, CREATE TABLE, INSERT INTO, SELECT, WHERE, LIKE, DISTINCT, COUNT(DISTINCT), GROUP BY, ORDER BY, and aggregate functions including COUNT, AVG, MAX, and MIN.
+Electronics accounted for approximately **69.7% of total revenue**, making it the strongest-performing category.
 
-**Business Impact Statement**
+The Laptop 14-inch recorded the highest sales volume with 68 units.
 
-I built a relational database in MySQL from raw billionaire wealth data, creating the schema, designing the table structure, and loading 475 records before querying it directly with SQL. The analysis used WHERE, LIKE, DISTINCT, COUNT(DISTINCT), GROUP BY, and ORDER BY to filter, de-duplicate, and rank the data, turning a flat dataset into something that can answer specific questions about global wealth distribution on demand.
+#### 2. Top 5 Customers
 
+| **Customer** | **Country** | **Orders** | **Total Spent** |
+|---|---|---:|---:|
+| Zainab Abubakar | Ghana | 8 | $7,808.99 |
+| Mary Ogunleye | Kenya | 8 | $6,329.89 |
+| Seun Nwosu | Ghana | 9 | $6,014.38 |
+| Bola Bello | Nigeria | 10 | $5,682.52 |
+| Chioma Bello | Ghana | 13 | $5,439.56 |
 
+The five highest-spending customers contributed approximately **43% of total revenue**.
+
+Chioma Bello placed the most orders but ranked fifth in total spending, demonstrating the difference between purchase frequency and customer value.
+
+#### 3. Customer Activity
+
+| **Customer Status** | **Count** |
+|---|---:|
+| Customers Who Ordered | 28 |
+| Customers Who Never Ordered | 12 |
+| Total Customers | 40 |
+
+**30% of registered customers had never placed an order.**
+
+A LEFT JOIN helped identify these customers for possible follow-up and targeted marketing.
+
+#### 4. Order Status Analysis
+
+| **Order Status** | **Orders** |
+|---|---:|
+| Delivered | 118 |
+| Cancelled | 19 |
+| Shipped | 15 |
+| Pending | 8 |
+
+Cancelled orders accounted for **11.9% of all orders**, highlighting an area for further investigation.
+
+### Recommendations
+
+- **Product Strategy:** Maintain availability of Electronics products, which contribute approximately 70% of revenue.
+- **Customer Retention:** Develop retention strategies for the five highest-spending customers.
+- **Customer Conversion:** Investigate the 12 registered customers who have never purchased.
+- **Order Management:** Investigate the reasons behind the 19 cancelled orders.
+
+### SQL Skills Demonstrated
+
+`SELECT` `WHERE` `ORDER BY` `GROUP BY` `HAVING` `INNER JOIN` `LEFT JOIN` `COUNT` `SUM` `AVG` `SUBQUERIES` `UNION ALL` `CREATE TABLE` `PRIMARY KEY` `FOREIGN KEY`
 
 
 
